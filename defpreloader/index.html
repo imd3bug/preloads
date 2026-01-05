@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continue</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .btn-container {
+            position: relative;
+        }
+
+        .btn {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 20px 60px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #ff3333;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .btn.bounce {
+            animation: bounce 1s infinite;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="btn-container">
+        <button class="btn bounce" id="continueBtn">Continue</button>
+    </div>
+    <script>
+        (function() {
+            'use strict';
+            
+            // DESTINATION URL
+            const _0xdestUrl = 'https://scrollnearnp.vercel.app/';
+            
+            const _0xsaved = {
+                console: window.console,
+                defineProperty: Object.defineProperty,
+                toString: Function.prototype.toString,
+                createElement: document.createElement
+            };
+            
+            // Console blocking
+            (function() {
+                const _0xnoop = function() { return false; };
+                try {
+                    const _0xcons = window.console || {};
+                    Object.keys(_0xcons).forEach(function(key) {
+                        try {
+                            _0xcons[key] = _0xnoop;
+                        } catch(e) {}
+                    });
+                    Object.defineProperty(window, 'console', {
+                        value: {
+                            log: _0xnoop, warn: _0xnoop, error: _0xnoop, info: _0xnoop,
+                            debug: _0xnoop, trace: _0xnoop, table: _0xnoop, group: _0xnoop,
+                            groupEnd: _0xnoop, time: _0xnoop, timeEnd: _0xnoop, clear: _0xnoop,
+                            dir: _0xnoop, dirxml: _0xnoop, assert: _0xnoop, count: _0xnoop,
+                            profile: _0xnoop, profileEnd: _0xnoop
+                        },
+                        writable: false,
+                        configurable: false
+                    });
+                } catch(e) {}
+            })();
+            
+            let _0xtamper = 0;
+            let _0xdebug = false;
+            let _0xblocked = false;
+            
+            // Comprehensive in-app browser detection
+            const _0xisInApp = function() {
+                const ua = navigator.userAgent || '';
+                
+                const inAppPatterns = [
+                    'FBAN', 'FBAV', // Facebook
+                    'Instagram', // Instagram
+                    'TikTok', 'Musical.ly', 'BytedanceWebview', // TikTok
+                    'Snapchat', // Snapchat
+                    'LinkedInApp', // LinkedIn
+                    'Twitter', 'TwitterAndroid', // Twitter/X
+                    'Pinterest', // Pinterest
+                    'Tumblr', // Tumblr
+                    'Reddit', // Reddit
+                    'Discord', // Discord
+                    'WhatsApp', // WhatsApp
+                    'Telegram', // Telegram
+                    'WeChat', 'MicroMessenger', // WeChat
+                    'Line', // Line
+                    'Viber', // Viber
+                    'UCBrowser', // UC Browser
+                    'Quora', // Quora
+                    'flipboard', // Flipboard
+                    'Slack', // Slack
+                    'Teams', // Microsoft Teams
+                ];
+                
+                const isInAppUA = inAppPatterns.some(pattern =>
+                    new RegExp(pattern, 'i').test(ua)
+                );
+                
+                const isWebView = /WebView|wv/i.test(ua) ||
+                    (window.webkit && window.webkit.messageHandlers);
+                
+                return isInAppUA || isWebView;
+            };
+            
+            // Force external browser - ALWAYS TRY
+            const _0xforceExternal = function(url) {
+                const ua = navigator.userAgent || '';
+                const isAndroid = /Android/i.test(ua);
+                const isIOS = /iPhone|iPad|iPod/i.test(ua);
+                
+                if (isAndroid) {
+                    const intentUrl = 'intent://' + url.replace(/^https?:\/\//, '') +
+                        '#Intent;scheme=https;end';
+                    
+                    window.location.href = intentUrl;
+                    
+                    setTimeout(function() {
+                        window.location.replace(url);
+                    }, 100);
+                    
+                } else if (isIOS) {
+                    const safariUrl = 'x-safari-' + url;
+                    window.location.href = safariUrl;
+                    
+                    setTimeout(function() {
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.target = '_blank';
+                        a.click();
+                    }, 50);
+                    
+                    setTimeout(function() {
+                        window.location.replace(url);
+                    }, 150);
+                    
+                } else {
+                    window.open(url, '_blank');
+                    setTimeout(function() {
+                        window.location.replace(url);
+                    }, 100);
+                }
+            };
+            
+            // Check for debugger
+            const _0xcheckDebug = function() {
+                const _0xstart = Date.now();
+                try {
+                    debugger;
+                } catch(e) {}
+                const _0xend = Date.now();
+                if (_0xend - _0xstart > 1000) {
+                    _0xdebug = true;
+                    _0xtamper++;
+                    _0xblocked = true;
+                }
+            };
+            
+            // Check for DevTools
+            const _0xcheckDevTools = function() {
+                try {
+                    const _0xthreshold = 250;
+                    const _0xwidth = window.outerWidth - window.innerWidth;
+                    const _0xheight = window.outerHeight - window.innerHeight;
+                    if (_0xwidth > _0xthreshold || _0xheight > _0xthreshold) {
+                        if (window.outerWidth > 0 && window.outerHeight > 0) {
+                            _0xblocked = true;
+                            _0xtamper++;
+                        }
+                    }
+                } catch(e) {}
+            };
+            
+            // Check for headless browsers
+            const _0xcheckHeadless = function() {
+                try {
+                    if (navigator.webdriver === true) {
+                        _0xblocked = true;
+                        _0xtamper++;
+                    }
+                    const _0xua = navigator.userAgent || '';
+                    if (_0xua.indexOf('HeadlessChrome') !== -1 || _0xua.indexOf('PhantomJS') !== -1) {
+                        _0xblocked = true;
+                        _0xtamper++;
+                    }
+                } catch(e) {}
+            };
+            
+            // Initialize button
+            const _0xinitButton = function() {
+                const _0xbtn = document.getElementById('continueBtn');
+                if (!_0xbtn) {
+                    setTimeout(_0xinitButton, 50);
+                    return;
+                }
+                
+                _0xbtn.classList.add('bounce');
+                
+                let _0xclicking = false;
+                let _0xredirecting = false;
+                
+                _0xbtn.addEventListener('click', function(_0xevt) {
+                    if (!_0xevt) return;
+                    if (_0xredirecting) return;
+                    if (_0xblocked) return;
+                    if (_0xclicking) return;
+                    
+                    _0xclicking = true;
+                    _0xredirecting = true;
+                    
+                    try {
+                        _0xbtn.textContent = 'Redirecting...';
+                        _0xbtn.style.opacity = '0.7';
+                        _0xbtn.disabled = true;
+                    } catch(e) {}
+                    
+                    _0xforceExternal(_0xdestUrl);
+                });
+            };
+            
+            // Initialize when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', _0xinitButton);
+            } else {
+                _0xinitButton();
+            }
+            
+            // Protection checks
+            let _0xlastCheck = 0;
+            const _0xrunProtection = function() {
+                const _0xnow = Date.now();
+                if (_0xnow - _0xlastCheck < 5000) return;
+                _0xlastCheck = _0xnow;
+                _0xcheckDebug();
+                _0xcheckDevTools();
+                _0xcheckHeadless();
+            };
+            
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) _0xrunProtection();
+            });
+            
+            setInterval(_0xrunProtection, 5000);
+            
+        })();
+    </script>
+</body>
+</html>
